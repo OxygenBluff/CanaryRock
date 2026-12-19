@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="top"
+        android:padding="@dimen/global_padding"
+        >
+
+        <TextView
+            android:id="@+id/welcomeHeader"
+            style="@style/Text.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            >
+        </TextView>
+
+        <!-- FORM: Adding the trap files !!
+        1-textView/ actually editText to show the currently selected path
+        2-small button -> squircle ? -> launch the OS file tree thing
+        3-EditText -> Filename
+        4-Small list (PROBABLY a Dialog !! )-> fileType
+        OOH a template ?? quick fill in ?-> now this is a dialog
+        so we should probably add data using this button TEXT ? a bunch of convicing text ?
+        API Keys ?
+        5-CTA TA TA
+        -->
+
+        <!-- FORM CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            >
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/global_padding">
+
+
+                <!-- 1- selected path displayed, Horizontal layout -->
+                <TextView
+                    style="@style/Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:text="Select where to drop the rock :"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="6dp"
+                    android:gravity="center_vertical">
+
+                    <!-- 1: Text field -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        >
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="0dp"
+                            android:paddingVertical="10dp"
+                            android:paddingHorizontal="16dp"
+                            android:id="@+id/home_path_input"
+                            android:inputType="text"
+
+                            android:textColor="@color/black"
+                            android:hint="Selected location :"
+                            android:textColorHint="@color/text_hint"
+                            />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- 2:Icon -->
+                    <ImageButton
+                        android:id="@+id/home_file_location"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="6dp"
+                        android:src="@drawable/add_square_svgrepo_com"
+                        android:background="@null"
+                        android:contentDescription="@null"
+                        />
+
+                </LinearLayout>
+
+
+                <!-- 2- file name -->
+                <TextView
+                    style="@style/Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:text="Give your rock a covnincing name: "/>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:layout_marginTop="6dp"
+                    >
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/home_filename_input"
+                        android:inputType="text"
+                        android:minHeight="0dp"
+
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp"
+
+                        android:textColor="@color/black"
+                        android:hint="File name: "
+                        android:textColorHint="@color/text_hint"
+                        />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- 3 File type -> Dialog -->
+                <TextView
+                    style="@style/Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:text="Select a file type:"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/home_filetype_input_trigger"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_marginVertical="6dp"
+                    android:gravity="center_vertical">
+
+                    <!-- 1: Text field, NEEDS an ID -> inject the file type text.. -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        >
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/home_filetype_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="0dp"
+                            android:paddingVertical="10dp"
+                            android:paddingHorizontal="16dp"
+                            android:inputType="text"
+
+                            android:focusable="false"
+                            android:textIsSelectable="false"
+                            android:cursorVisible="false"
+                            android:clickable="false"
+
+                            android:textColor="@color/black"
+                            android:hint="No type selected yet"
+                            android:textColorHint="@color/text_hint"
+                            />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- 2:Icon -->
+                    <ImageButton
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="6dp"
+                        android:src="@drawable/document_svgrepo_com"
+                        android:background="@null"
+                        android:clickable="false"
+                        android:contentDescription="@null"
+                        />
+
+                </LinearLayout>
+
+
+                <!-- 4-Template for its content -> Pop up menu -->
+                <TextView
+                    style="@style/Text.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:text="Start off with a file content template:"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/home_file_template_trigger"
+                    android:layout_marginVertical="6dp"
+
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical">
+
+                    <!-- 1: Text field -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:enabled="false"
+                        >
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/home_file_template_input"
+                            android:minHeight="0dp"
+                            android:paddingVertical="10dp"
+                            android:paddingHorizontal="16dp"
+                            android:inputType="text"
+
+
+                            android:textIsSelectable="false"
+                            android:cursorVisible="false"
+
+                            android:clickable="false"
+                            android:focusable="false"
+
+
+                            android:textColor="@color/black"
+                            android:hint="Select a file content template:"
+                            android:textColorHint="@color/text_hint"
+                            />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- 2:Icon -->
+                    <ImageButton
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginHorizontal="6dp"
+                        android:src="@drawable/notification_unread_lines_svgrepo_com"
+                        android:background="@null"
+                        android:contentDescription="@null"
+
+                        android:clickable="false"
+                        android:focusable="false"
+                        />
+
+                </LinearLayout>
+
+
+                <!-- CTA TA TA -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/createRockButton"
+                    android:layout_marginTop="12dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accentColor"
+                    android:text="Add Rock" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 2- LATEST FILES INJCETED -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        >
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/global_padding">
+
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:text="Recent rocks:"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvLatestFiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:clipToPadding="false"
+                android:paddingHorizontal="2dp" />
+        </LinearLayout>
+
+
+    </com.google.android.material.card.MaterialCardView>
+
+
+
+    </LinearLayout>
+
+</ScrollView>

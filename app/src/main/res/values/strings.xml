@@ -21,12 +21,70 @@
 
     <string name="login_instead">I already have an account</string>
 
+    <string name="sign_up_username_empty_error">Username field is required</string>
+    <string name="sign_up_email_empty_error">Email field is required</string>
+    <string name="sign_up_password_length_error">Password must be at least 6 characters long</string>
+    <string name="sign_up_password_matching_error">Passwords don\'t match. Give it another try</string>
+    <string name="sign_up_email_invalid_error">Email is invalid</string>
+
+
+    <string name="error_email_taken">This email is already registered</string>
+    <string name="error_password_weak">This password is too weak</string>
+    <string name="error_network">No connection. Try again later</string>
+    <string name="error_generic">Something didn\'t go through. Try again later.</string>
+    <string name="error_invalid_credentials">Invalid credentials. Give it another shot</string>
+
+
     <!-- Log in -->
-    <string name="log_in_text">Log it to meet the rocks!</string>
+    <string name="log_in_text">Log in to meet the rocks!</string>
 
     <string name="log_in_CTA">Sign up</string>
 
     <string name="signup_instead">Create an account instead</string>
+
+    <!-- nav bar -->
+    <string name="nav_home">Home</string>
+    <string name="nav_drops">My Rocks</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home screen -->
+    <string name="welcoome_header">Welcome back %1$s</string>
+
+    <!-- Content templates -->
+    <!-- API keys -> Env ? -->
+    <!-- Server config ->.conf -->
+    <!--user data -> .csv ? -->
+    <string-array name="template_labels">
+        <item>Spare API keys (Unencrypted)</item>
+        <item>Database super user credentials</item>
+        <item>Server configuration file</item>
+        <item>Confidential user data</item>
+    </string-array>
+
+    <!--Content itself -->
+    <string-array name="template_content">
+        <item>#Cloud keys\n AWS_ACCESS_KEY ="RNUIRGLKSUHEGJRZNPIGY" \n AWS_SECRET_ACCESS_KEY="HBCDJSLJNC/K7MDENG/BCHDGSCYEXAMPLEKEY"\n OPEN_AI_KEY="chgegf-bwzhbhebfjhbfjr"\n
+        #DATABASE_URL=postgres://PROD:PRODPASSWORD@localhost:5432/PRODDB \n DB_USER=PROD\n DB_PASSWORD=PRODDBPASSWORD\ DB_NAME=OURPRODDB</item>
+
+        <item>
+            "records":[\n {\n "uuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",\n"username": "sour",\n"email": "sour@acme-corp.example",\n"phone": "+1-555-014-8821",\n }\n ]
+        </item>
+
+        <item>Server{\n listen 88;\n sserver_name our_prod.server.com; \n location/ { \n proxy_pass http://127.0.0.1:3030; \n proxy_http_version 1.2; \n proxy_set_header Host our_host; \n    } \n }</item>
+
+        <item>user_id,full_name,email,password_hash,phone,ssn_last4,role,account_balance,last_login_ip\n
+              1001,Our Sarah,sour@acme-corp.example,$2b$12$eImiTXuWVxfM37uY4JANjQ==,555-014-8821,4829,admin,14250.00,192.0.2.14\n
+              1002,Our Guy,gour@acme-corp.example,$2b$12$eImiTXHFNWBENGNTujnWxfrl==,552-014-8825,4830,admin,14250.00,192.0.2.15\n
+        </item>
+    </string-array>
+
+
+    <!--Settings -->
+    <string name="Initials">%1$s</string>
+    <string name="settings_username">%1$s</string>
+    <string name="settings_email">%1$s</string>
+    <string name="settings_account_creation">Account created: %1$s</string>
 
 
 

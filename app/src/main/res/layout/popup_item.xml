@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Each element = just text, no borders + divider -->
+<!-- so just a text view ?? -->
+
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/popup_item_text_view"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:paddingHorizontal="16dp"
+    android:textColor="@color/white"
+    android:textSize="14sp" />
+
+<!-- "?attr/selectableItemBackground" => THIS gives it the ripple atpped effect -->

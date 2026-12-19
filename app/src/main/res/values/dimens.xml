@@ -25,5 +25,9 @@
     <!-- For labels, inputs, chips -->
     <dimen name="text_label">13sp</dimen>
 
+    <!-- Spinner -->
+    <dimen name="spinner_size">20dp</dimen>
+    <dimen name="spinner_thickness">3dp</dimen>
+
 
 </resources>

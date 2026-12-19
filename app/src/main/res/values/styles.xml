@@ -58,11 +58,41 @@
     <!-- OHHH Button already inherits the other button .. -->
     <style name="Widget.App.Button.Secondary">
         <item name="backgroundTint">@color/gray_surface</item>
+    </style>
+    
+    
+    <!-- BOTTOM NAV BAR TEXT STYLE smaller and no bold -->
+    <style name="TextAppearance.App.BottomNav" >
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
 
 
+
+    <!-- Dialog attempt 2 -->
+    <style name="ShapeAppearance.CanaryRock.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <style name="ThemeOverlay.CanaryRock.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:backgroundTint">#050D23</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.CanaryRock.Dialog</item>
+        <item name="shapeAppearanceOverlay">@null</item>
+
+        <item name="colorOnSurfaceVariant">@color/white</item>
+        <item name="android:textColorAlertDialogListItem">@color/white</item>
 
     </style>
 
+    <!-- HERE IS HOW DIALOG WORKS
+    TITLE -> asks for colorOnSurface
+    List rows -> colorOnSurfaceVariant -->
+
+    <!-- the items inside the dialog use textAppearanceBodyLarge
+     which here is TextAppearance.App.Body
+    ??? -->
 </resources>
 
 <!-- STILL NOT ENOUGH btw! need to put these inside Base.Theme THIS MESS -->

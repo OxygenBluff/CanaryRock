@@ -101,17 +101,39 @@
                         android:textColor="@color/black"
                         android:hint="@string/password_hint"
                         android:textColorHint="@color/text_hint"
+
+                        android:imeOptions="actionDone"
+                        android:maxLines="1"
                         />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
 
-                <com.google.android.material.button.MaterialButton
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:textColor="@color/accentColor"
-                    android:text="@string/log_in_CTA" />
+                    android:layout_marginTop="16dp">
+
+                    <!--1-Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/loginButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accentColor"
+                        android:text="@string/log_in_CTA" />
+
+                    <!-- 2-Spinner YELLOW -->
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/loginSpinner"
+                        android:layout_gravity="center"
+                        android:visibility="gone"
+                        app:indicatorColor="@color/accentColor"
+                        app:indicatorSize="@dimen/spinner_size"
+                        android:indeterminate="true"
+                        app:trackThickness="@dimen/spinner_thickness" />
+                </FrameLayout>
 
 
                 <!-- Errors -->
@@ -122,6 +144,7 @@
                     android:id="@+id/loginErrorText"
                     android:layout_marginTop="12dp"
                     android:textColor="@color/errorColor"
+                    android:gravity="center"
                     android:visibility="gone"/>
 
                 <!-- navigate to SIGN UP in instead -->

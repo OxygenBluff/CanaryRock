@@ -168,17 +168,43 @@
                         android:textColor="@color/black"
                         android:hint="@string/retype_password_hint"
                         android:textColorHint="@color/text_hint"
+
+                        android:imeOptions="actionDone"
+                        android:maxLines="1"
                         />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- FINALLY THE CTA ? ETA TA TA ? -->
-                <com.google.android.material.button.MaterialButton
+                <!-- I WANT A SPINNER INSIDE -> Frame layout then toggle hidden on off -->
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:textColor="@color/accentColor"
-                    android:text="@string/sign_up_CTA" />
+                    android:layout_marginTop="16dp">
+
+                    <!--1-Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/signUpButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accentColor"
+                        android:text="@string/sign_up_CTA" />
+
+                    <!-- 2-Spinner YELLOW -->
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/signUpSpinner"
+                        android:layout_gravity="center"
+                        android:visibility="gone"
+                        app:indicatorColor="@color/accentColor"
+                        app:indicatorSize="@dimen/spinner_size"
+                        android:indeterminate="true"
+                        app:trackThickness="@dimen/spinner_thickness" />
+                </FrameLayout>
+
+                <!-- indeterminate ?? spinner is two stacked spinners so..
+                 //- > otherwise it's at 0% always ? -->
 
 
                 <!-- Errors -->
@@ -189,6 +215,7 @@
                     android:id="@+id/signUpErrorText"
                     android:layout_marginTop="12dp"
                     android:textColor="@color/errorColor"
+                    android:gravity="center"
                     android:visibility="gone"/>
 
                 <!-- navigate to log in instead -->

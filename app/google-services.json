@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "474215089203",
+    "project_id": "canary-rock",
+    "storage_bucket": "canary-rock.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:474215089203:android:eb41fdea7bcf4c63190f46",
+        "android_client_info": {
+          "package_name": "com.example.canaryrock"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoLd2Xp3H3OdUEL1c7SQOok3JDq_s46YY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

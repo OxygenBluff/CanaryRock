@@ -38,6 +38,8 @@
         <item name="materialCardViewStyle">@style/Widget.App.Card</item>
         <item name="textInputStyle">@style/Widget.App.TextInput</item>
 
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.CanaryRock.Dialog</item>
+
 
 
     </style>
@@ -58,6 +60,9 @@
     -> some components ask for textAppearanceLabelLarge for example
     they don't care about my own style -> so override it here
     -->
+
+
+
 
 
 </resources>
